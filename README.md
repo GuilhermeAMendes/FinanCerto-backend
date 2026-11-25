@@ -81,3 +81,15 @@ Nota: O servidor estará rodando em http://localhost:3000.
 Com o servidor rodando, acesse a documentação interativa das rotas através do link:
 
 👉 Acessar Documentação Swagger http://localhost:3000/docs
+
+## Categorias e histórico de movimentações
+
+Para carregar as categorias predefinidas no banco local, execute:
+
+```bash
+npm run db:seed
+```
+
+As categorias também podem ser consultadas em `GET /categories`; categorias personalizadas são criadas em `POST /categories`.
+
+O histórico autenticado fica em `GET /transactions`. Os filtros são opcionais e podem ser combinados: `startDate` e `endDate` no formato `AAAA-MM-DD`, `categoryId` e `type` (`INCOME` ou `EXPENSE`). Exemplo: `/transactions?startDate=2026-01-01&endDate=2026-01-31&type=EXPENSE`.

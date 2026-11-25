@@ -1,6 +1,21 @@
 import { Transaction } from "../entity/Transaction.js";
+import type { TransactionType } from "../entity/Transaction.js";
 
-export interface TransactionGateway {
+export interface TransactionHistoryFilters {
+  startDate?: Date;
+  endDate?: Date;
+  categoryId?: string;
+  type?: TransactionType;
+}
+
+export interface TransactionHistoryGateway {
+  findAllByUserId(
+    userId: string,
+    filters?: TransactionHistoryFilters,
+  ): Promise<Transaction[]>;
+}
+
+export interface TransactionGateway extends TransactionHistoryGateway {
   create(data: {
     description: string;
     amount: number;
@@ -11,8 +26,6 @@ export interface TransactionGateway {
   }): Promise<Transaction>;
 
   findByIdAndUserId(id: string, userId: string): Promise<Transaction | null>;
-
-  findAllByUserId(userId: string): Promise<Transaction[]>;
 
   update(
     id: string,
